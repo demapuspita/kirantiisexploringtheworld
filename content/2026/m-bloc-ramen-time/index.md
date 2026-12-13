@@ -1,6 +1,6 @@
 ---
 title: M Bloc Ramen Time!
-date: 2026-12-13
+date: 2026-05-15
 resources:
   - src: img-20260515-wa0067.jpg
     title: a face behind starving >_<
