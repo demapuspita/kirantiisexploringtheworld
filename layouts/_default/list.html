@@ -1,32 +1,43 @@
 {{ define "main" }}
-<div class="mb-5">
-  <h2 class="display-6 fw-bold mb-1">{{ .Title }}</h2>
-  {{ with .Params.description }}<p class="text-muted">{{ . }}</p>{{ end }}
+<div class="mb-4">
+  <h2 class="h3 fw-bold mb-1">{{ .Title }}</h2>
+  {{ with .Params.description }}<p class="text-muted small">{{ . }}</p>{{ end }}
 </div>
 
-<div class="row g-5">
+<div class="row g-4">
   {{ range .Pages }}
     {{ $page := . }}
     {{ $orderedPhotos := slice }}
+    {{ $videoCount := 0 }}
+
     {{ range .Params.resources }}
       {{ $res := $page.Resources.GetMatch .src }}
-      {{ if and $res (eq $res.ResourceType "image") }}
-        {{ $orderedPhotos = $orderedPhotos | append $res }}
+      {{ if $res }}
+        {{ if eq $res.ResourceType "image" }}
+          {{ $orderedPhotos = $orderedPhotos | append $res }}
+        {{ else if eq $res.ResourceType "video" }}
+          {{ $videoCount = add $videoCount 1 }}
+        {{ end }}
       {{ end }}
     {{ end }}
-    {{/* Fallback to folder images if resources list isn't populated */}}
-    {{ if eq (len $orderedPhotos) 0 }}
+
+    {{/* Fallback if resources list isn't populated */}}
+    {{ if and (eq (len $orderedPhotos) 0) (eq $videoCount 0) }}
       {{ $orderedPhotos = .Resources.ByType "image" }}
+      {{ $videoCount = len (.Resources.ByType "video") }}
     {{ end }}
+
+    {{ $photoCount := len $orderedPhotos }}
     {{ $p1 := index $orderedPhotos 0 }}
     {{ $p2 := index $orderedPhotos 1 }}
     {{ $p3 := index $orderedPhotos 2 }}
-    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+
+    <div class="col-6 col-sm-6 col-md-4 col-lg-3">
       <a href="{{ .RelPermalink }}" class="event-stack-link text-decoration-none text-dark d-block">
         
         <!-- 3-Card Layered Polaroid Stack -->
         <div class="polaroid-stack-wrap mx-auto">
-          <!-- Back Card 3 (top/bottom peek) -->
+          <!-- Back Card 3 (top-left peek) -->
           <div class="polaroid-frame stack-back-2">
             <div class="polaroid-img-wrap">
               {{ if $p3 }}
@@ -72,7 +83,9 @@
           </div>
           <div class="stack-title fw-semibold">{{ .Title }}</div>
           <div class="stack-sub text-muted small">
-            {{ with .Date }}{{ .Format "Jan 2, 2006" }} · {{ end }}{{ len $orderedPhotos }} photos
+            {{ with .Date }}{{ .Format "Jan 2, 2006" }} · {{ end }}
+            {{- $photoCount }} {{ if eq $photoCount 1 }}photo{{ else }}photos{{ end -}}
+            {{- if gt $videoCount 0 }}, {{ $videoCount }} {{ if eq $videoCount 1 }}video{{ else }}videos{{ end }}{{ end -}}
           </div>
         </div>
 
