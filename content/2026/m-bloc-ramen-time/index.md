@@ -3,6 +3,7 @@ title: M Bloc Ramen Time!
 date: 2026-12-13
 resources:
   - src: 20260515_201542.jpg
+    title: super super yummy! 😋
   - src: aaxa44zm9u8lamlrxbvdgmcjmfc8mezz4ga6hgfi-1-.jpg
     title: ofc we won't miss a photobox!
   - src: img-20260515-wa0067.jpg
