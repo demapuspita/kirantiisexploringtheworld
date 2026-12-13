@@ -27,6 +27,6 @@ resources:
   - src: 20261105_050135.mp4
     title: "what's the best word to describe.."
   - src: lv_7519071065310629181_20261106160858.mp4
-    title: "something to wrap up. i really enjoyed Prau! \^o^/"
+    title: "something to wrap up. i really enjoyed Prau! \\^o^/"
 ---
 It was my very first time went hiking. And I can't wait to have my next mount to climb haha :D
