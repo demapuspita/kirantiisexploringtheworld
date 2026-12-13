@@ -10,5 +10,7 @@ resources:
     title: a face behind starving >_<
   - src: img-20260515-wa0049.jpg
     title: keep taking a picture after did a photobox :D
+  - src: lv_7274256875900685570_20260515223433.mp4
+    title: something to wrap up! ^^
 ---
 Our second time to hang out. And Ramen is our choice!
