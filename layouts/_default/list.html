@@ -6,10 +6,21 @@
 
 <div class="row g-5">
   {{ range .Pages }}
-    {{ $photos := .Resources.ByType "image" }}
-    {{ $p1 := index $photos 0 }}
-    {{ $p2 := index $photos 1 }}
-    {{ $p3 := index $photos 2 }}
+    {{ $page := . }}
+    {{ $orderedPhotos := slice }}
+    {{ range .Params.resources }}
+      {{ $res := $page.Resources.GetMatch .src }}
+      {{ if and $res (eq $res.ResourceType "image") }}
+        {{ $orderedPhotos = $orderedPhotos | append $res }}
+      {{ end }}
+    {{ end }}
+    {{/* Fallback to folder images if resources list isn't populated */}}
+    {{ if eq (len $orderedPhotos) 0 }}
+      {{ $orderedPhotos = .Resources.ByType "image" }}
+    {{ end }}
+    {{ $p1 := index $orderedPhotos 0 }}
+    {{ $p2 := index $orderedPhotos 1 }}
+    {{ $p3 := index $orderedPhotos 2 }}
     <div class="col-12 col-sm-6 col-md-4 col-lg-3">
       <a href="{{ .RelPermalink }}" class="event-stack-link text-decoration-none text-dark d-block">
         
@@ -61,7 +72,7 @@
           </div>
           <div class="stack-title fw-semibold">{{ .Title }}</div>
           <div class="stack-sub text-muted small">
-            {{ with .Date }}{{ .Format "Jan 2, 2006" }} · {{ end }}{{ len $photos }} photos
+            {{ with .Date }}{{ .Format "Jan 2, 2006" }} · {{ end }}{{ len $orderedPhotos }} photos
           </div>
         </div>
 
