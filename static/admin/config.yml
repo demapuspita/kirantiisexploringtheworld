@@ -1,7 +1,7 @@
 backend:
   name: github
   repo: demapuspita/kirantiisexploringtheworld
-  branch: main # change to 'master' if your GitHub repo default branch is master
+  branch: master # change to 'master' if your GitHub repo default branch is master
 
 media_folder: "static/images/uploads"
 public_folder: "/images/uploads"
