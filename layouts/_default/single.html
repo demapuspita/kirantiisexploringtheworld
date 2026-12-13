@@ -6,13 +6,13 @@
   {{ with .Content }}<div class="mx-auto mt-2" style="max-width: 600px;">{{ . }}</div>{{ end }}
 </div>
 
-<div class="row g-4">
+<div class="row g-4 justify-content-center">
   {{ range $index, $entry := .Params.resources }}
     {{ $item := $.Resources.GetMatch $entry.src }}
     {{ if $item }}
       {{ if or (eq $item.ResourceType "image") (eq $item.ResourceType "video") }}
         {{ $caption := $entry.title | default $item.Title | default ($item.Name | humanize) }}
-        <div class="col-12 col-sm-6 col-md-4">
+        <div class="col-6 col-md-4 col-lg-3">
           <div class="polaroid-card" role="button" data-bs-toggle="modal" data-bs-target="#mediaModal{{ $index }}">
             <div class="polaroid-img-wrap">
               {{ if eq $item.ResourceType "video" }}
