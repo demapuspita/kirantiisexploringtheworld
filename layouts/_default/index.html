@@ -1,0 +1,29 @@
+{{ define "main" }}
+<div class="row g-4 justify-content-center">
+  {{ range .Sections }}
+    {{ $firstAlbum := index .Pages 0 }}
+    {{ $cover := "" }}
+    {{ if $firstAlbum }}
+      {{ $cover = index ($firstAlbum.Resources.ByType "image") 0 }}
+    {{ end }}
+    <div class="col-12 col-sm-6 col-md-4">
+      <a href="{{ .RelPermalink }}" class="text-decoration-none text-dark">
+        <div class="polaroid-card year-stack">
+          <div class="polaroid-img-wrap">
+            {{ if $cover }}
+              {{ $thumb := $cover.Fill "600x600 Center" }}
+              <img src="{{ $thumb.RelPermalink }}" alt="{{ .Title }}" class="img-fluid">
+            {{ else }}
+              <div class="placeholder-box">No photos yet</div>
+            {{ end }}
+          </div>
+          <div class="polaroid-caption">
+            <span class="handwriting fs-3">{{ .Title }}</span>
+            <small class="d-block text-muted">{{ len .Pages }} albums</small>
+          </div>
+        </div>
+      </a>
+    </div>
+  {{ end }}
+</div>
+{{ end }}

@@ -1,0 +1,41 @@
+{{ define "main" }}
+<div class="mb-4 text-center">
+  <a href="{{ .Parent.RelPermalink }}" class="text-muted text-decoration-none small">← Back to {{ .Parent.Title }}</a>
+  <h2 class="h3 mt-2">{{ .Title }}</h2>
+  {{ with .Date }}<p class="text-muted small">{{ .Format "January 2, 2006" }}</p>{{ end }}
+  {{ with .Content }}<div class="mx-auto mt-2" style="max-width: 600px;">{{ . }}</div>{{ end }}
+</div>
+
+<div class="row g-4">
+  {{ range $index, $img := .Resources.ByType "image" }}
+    {{ $thumb := $img.Fit "800x800" }}
+    {{ $caption := $img.Title | default ($img.Name | humanize) }}
+    <div class="col-12 col-sm-6 col-md-4">
+      <div class="polaroid-card" role="button" data-bs-toggle="modal" data-bs-target="#photoModal{{ $index }}">
+        <div class="polaroid-img-wrap">
+          <img src="{{ $thumb.RelPermalink }}" alt="{{ $caption }}" class="img-fluid" loading="lazy">
+        </div>
+        <div class="polaroid-caption">
+          <span class="handwriting fs-4">{{ $caption }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap Lightbox Modal -->
+    <div class="modal fade" id="photoModal{{ $index }}" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content bg-transparent border-0">
+          <div class="modal-body p-0 text-center">
+            <div class="polaroid-card mx-auto" style="max-width: 650px; transform: none;">
+              <img src="{{ $img.RelPermalink }}" alt="{{ $caption }}" class="img-fluid">
+              <div class="polaroid-caption">
+                <span class="handwriting fs-3">{{ $caption }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  {{ end }}
+</div>
+{{ end }}

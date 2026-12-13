@@ -1,0 +1,28 @@
+{{ define "main" }}
+<div class="mb-4 text-center">
+  <h2 class="h3">{{ .Title }}</h2>
+  {{ with .Params.description }}<p class="text-muted">{{ . }}</p>{{ end }}
+</div>
+
+<div class="row g-4">
+  {{ range .Pages }}
+    {{ $cover := index (.Resources.ByType "image") 0 }}
+    <div class="col-12 col-sm-6 col-md-4">
+      <a href="{{ .RelPermalink }}" class="text-decoration-none text-dark">
+        <div class="polaroid-card">
+          <div class="polaroid-img-wrap">
+            {{ if $cover }}
+              {{ $thumb := $cover.Fill "600x600 Center" }}
+              <img src="{{ $thumb.RelPermalink }}" alt="{{ .Title }}" class="img-fluid">
+            {{ end }}
+          </div>
+          <div class="polaroid-caption">
+            <span class="handwriting fs-4">{{ .Title }}</span>
+            {{ with .Date }}<small class="d-block text-muted">{{ .Format "Jan 2, 2006" }}</small>{{ end }}
+          </div>
+        </div>
+      </a>
+    </div>
+  {{ end }}
+</div>
+{{ end }}
