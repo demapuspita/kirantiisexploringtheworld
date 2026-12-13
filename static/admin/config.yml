@@ -1,0 +1,27 @@
+backend:
+  name: github
+  repo: demapuspita/kirantiisexploringtheworld
+  branch: main # change to 'master' if your GitHub repo default branch is master
+
+media_folder: "static/images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "memories_2026"
+    label: "2026 Memories"
+    folder: "content/2026"
+    create: true
+    slug: "{{slug}}"
+    path: "{{slug}}/index"
+    media_folder: ""
+    public_folder: ""
+    fields:
+      - { label: "Album Title", name: "title", widget: "string" }
+      - { label: "Date", name: "date", widget: "datetime", format: "YYYY-MM-DD", time_format: false }
+      - { label: "Field Notes / Story", name: "body", widget: "markdown", required: false }
+      - label: "Polaroid Photos"
+        name: "resources"
+        widget: "list"
+        fields:
+          - { label: "Photo", name: "src", widget: "image" }
+          - { label: "Handwritten Caption", name: "title", widget: "string", required: false }
