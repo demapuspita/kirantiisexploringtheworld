@@ -19,9 +19,9 @@ collections:
       - { label: "Album Title", name: "title", widget: "string" }
       - { label: "Date", name: "date", widget: "datetime", format: "YYYY-MM-DD", time_format: false }
       - { label: "Field Notes / Story", name: "body", widget: "markdown", required: false }
-      - label: "Polaroid Photos"
+      - label: "Polaroid Photos & Videos"
         name: "resources"
         widget: "list"
         fields:
-          - { label: "Photo", name: "src", widget: "image" }
+          - { label: "Photo or Video (.jpg, .png, .mp4)", name: "src", widget: "file" }
           - { label: "Handwritten Caption", name: "title", widget: "string", required: false }
