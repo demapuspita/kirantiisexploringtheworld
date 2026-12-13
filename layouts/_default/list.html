@@ -1,26 +1,70 @@
 {{ define "main" }}
-<div class="mb-4 text-center">
-  <h2 class="h3">{{ .Title }}</h2>
+<div class="mb-5">
+  <h2 class="display-6 fw-bold mb-1">{{ .Title }}</h2>
   {{ with .Params.description }}<p class="text-muted">{{ . }}</p>{{ end }}
 </div>
 
-<div class="row g-4">
+<div class="row g-5">
   {{ range .Pages }}
-    {{ $cover := index (.Resources.ByType "image") 0 }}
-    <div class="col-12 col-sm-6 col-md-4">
-      <a href="{{ .RelPermalink }}" class="text-decoration-none text-dark">
-        <div class="polaroid-card">
-          <div class="polaroid-img-wrap">
-            {{ if $cover }}
-              {{ $thumb := $cover.Fill "600x600 Center" }}
-              <img src="{{ $thumb.RelPermalink }}" alt="{{ .Title }}" class="img-fluid">
-            {{ end }}
+    {{ $photos := .Resources.ByType "image" }}
+    {{ $p1 := index $photos 0 }}
+    {{ $p2 := index $photos 1 }}
+    {{ $p3 := index $photos 2 }}
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+      <a href="{{ .RelPermalink }}" class="event-stack-link text-decoration-none text-dark d-block">
+        
+        <!-- 3-Card Layered Polaroid Stack -->
+        <div class="polaroid-stack-wrap mx-auto">
+          <!-- Back Card 3 (top/bottom peek) -->
+          <div class="polaroid-frame stack-back-2">
+            <div class="polaroid-img-wrap">
+              {{ if $p3 }}
+                {{ $t3 := $p3.Fill "500x500 Center" }}
+                <img src="{{ $t3.RelPermalink }}" alt="" loading="lazy">
+              {{ else if $p1 }}
+                {{ $t1 := $p1.Fill "500x500 Center" }}
+                <img src="{{ $t1.RelPermalink }}" alt="" loading="lazy">
+              {{ end }}
+            </div>
           </div>
-          <div class="polaroid-caption">
-            <span class="handwriting fs-4">{{ .Title }}</span>
-            {{ with .Date }}<small class="d-block text-muted">{{ .Format "Jan 2, 2006" }}</small>{{ end }}
+
+          <!-- Middle Card 2 (right peek) -->
+          <div class="polaroid-frame stack-back-1">
+            <div class="polaroid-img-wrap">
+              {{ if $p2 }}
+                {{ $t2 := $p2.Fill "500x500 Center" }}
+                <img src="{{ $t2.RelPermalink }}" alt="" loading="lazy">
+              {{ else if $p1 }}
+                {{ $t1 := $p1.Fill "500x500 Center" }}
+                <img src="{{ $t1.RelPermalink }}" alt="" loading="lazy">
+              {{ end }}
+            </div>
+          </div>
+
+          <!-- Front Main Card 1 -->
+          <div class="polaroid-frame stack-front">
+            <div class="polaroid-img-wrap">
+              {{ if $p1 }}
+                {{ $t1 := $p1.Fill "500x500 Center" }}
+                <img src="{{ $t1.RelPermalink }}" alt="{{ .Title }}" loading="lazy">
+              {{ end }}
+            </div>
           </div>
         </div>
+
+        <!-- 3-Line Stack Indicator + Clean Text Below -->
+        <div class="stack-meta mt-3">
+          <div class="stack-bars mx-auto mb-2">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div class="stack-title fw-semibold">{{ .Title }}</div>
+          <div class="stack-sub text-muted small">
+            {{ with .Date }}{{ .Format "Jan 2, 2006" }} · {{ end }}{{ len $photos }} photos
+          </div>
+        </div>
+
       </a>
     </div>
   {{ end }}
