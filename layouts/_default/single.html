@@ -7,35 +7,45 @@
 </div>
 
 <div class="row g-4">
-  {{ range $index, $img := .Resources.ByType "image" }}
-    {{ $thumb := $img.Fit "800x800" }}
-    {{ $caption := $img.Title | default ($img.Name | humanize) }}
-    <div class="col-12 col-sm-6 col-md-4">
-      <div class="polaroid-card" role="button" data-bs-toggle="modal" data-bs-target="#photoModal{{ $index }}">
-        <div class="polaroid-img-wrap">
-          <img src="{{ $thumb.RelPermalink }}" alt="{{ $caption }}" class="img-fluid" loading="lazy">
-        </div>
-        <div class="polaroid-caption">
-          <span class="handwriting fs-4">{{ $caption }}</span>
+  {{ range $index, $item := .Resources }}
+    {{ if or (eq $item.ResourceType "image") (eq $item.ResourceType "video") }}
+      {{ $caption := $item.Title | default ($item.Name | humanize) }}
+      <div class="col-12 col-sm-6 col-md-4">
+        <div class="polaroid-card" role="button" data-bs-toggle="modal" data-bs-target="#mediaModal{{ $index }}">
+          <div class="polaroid-img-wrap">
+            {{ if eq $item.ResourceType "video" }}
+              <video src="{{ $item.RelPermalink }}" class="w-100 h-100 object-fit-cover" muted loop playsinline autoplay></video>
+            {{ else }}
+              {{ $thumb := $item.Fit "800x800" }}
+              <img src="{{ $thumb.RelPermalink }}" alt="{{ $caption }}" class="img-fluid" loading="lazy">
+            {{ end }}
+          </div>
+          <div class="polaroid-caption">
+            <span class="handwriting fs-4">{{ $caption }}</span>
+          </div>
         </div>
       </div>
-    </div>
 
-    <!-- Bootstrap Lightbox Modal -->
-    <div class="modal fade" id="photoModal{{ $index }}" tabindex="-1" aria-hidden="true">
-      <div class="modal-dialog modal-dialog-centered modal-lg">
-        <div class="modal-content bg-transparent border-0">
-          <div class="modal-body p-0 text-center">
-            <div class="polaroid-card mx-auto" style="max-width: 650px; transform: none;">
-              <img src="{{ $img.RelPermalink }}" alt="{{ $caption }}" class="img-fluid">
-              <div class="polaroid-caption">
-                <span class="handwriting fs-3">{{ $caption }}</span>
+      <!-- Bootstrap Lightbox Modal -->
+      <div class="modal fade" id="mediaModal{{ $index }}" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+          <div class="modal-content bg-transparent border-0">
+            <div class="modal-body p-0 text-center">
+              <div class="polaroid-card mx-auto" style="max-width: 650px; transform: none;">
+                {{ if eq $item.ResourceType "video" }}
+                  <video src="{{ $item.RelPermalink }}" class="img-fluid w-100" controls playsinline></video>
+                {{ else }}
+                  <img src="{{ $item.RelPermalink }}" alt="{{ $caption }}" class="img-fluid">
+                {{ end }}
+                <div class="polaroid-caption">
+                  <span class="handwriting fs-3">{{ $caption }}</span>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
+    {{ end }}
   {{ end }}
 </div>
 {{ end }}
