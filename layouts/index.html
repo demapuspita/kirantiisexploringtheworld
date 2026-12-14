@@ -7,12 +7,12 @@
       {{ range .Params.resources }}
         {{ $res := $album.Resources.GetMatch .src }}
         {{ if and $res (eq $res.ResourceType "image") }}
-          {{ $allYearPhotos = $allYearPhotos | append ($res.Fill "500x500 Center") }}
+          {{ $allYearPhotos = $allYearPhotos | append ($res.Fill "500x500 Center autoOrient") }}
         {{ end }}
       {{ end }}
       {{ if eq (len .Params.resources) 0 }}
         {{ range (.Resources.ByType "image") }}
-          {{ $allYearPhotos = $allYearPhotos | append (.Fill "500x500 Center") }}
+          {{ $allYearPhotos = $allYearPhotos | append (.Fill "500x500 Center autoOrient") }}
         {{ end }}
       {{ end }}
     {{ end }}
