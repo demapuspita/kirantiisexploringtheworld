@@ -18,7 +18,7 @@
               {{ if eq $item.ResourceType "video" }}
                 <video src="{{ $item.RelPermalink }}" class="w-100 h-100 object-fit-cover" muted loop playsinline autoplay></video>
               {{ else }}
-                {{ $thumb := $item.Fit "800x800" }}
+                {{ $thumb := $item.Fit "800x800 autoOrient" }}
                 <img src="{{ $thumb.RelPermalink }}" alt="{{ $caption }}" class="img-fluid" loading="lazy">
               {{ end }}
             </div>
