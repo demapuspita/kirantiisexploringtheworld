@@ -41,10 +41,10 @@
           <div class="polaroid-frame stack-back-2">
             <div class="polaroid-img-wrap">
               {{ if $p3 }}
-                {{ $t3 := $p3.Fill "500x500 Center" }}
+                {{ $t3 := $p3.Fill "500x500 Center autoOrient" }}
                 <img src="{{ $t3.RelPermalink }}" alt="" loading="lazy">
               {{ else if $p1 }}
-                {{ $t1 := $p1.Fill "500x500 Center" }}
+                {{ $t1 := $p1.Fill "500x500 Center autoOrient" }}
                 <img src="{{ $t1.RelPermalink }}" alt="" loading="lazy">
               {{ end }}
             </div>
@@ -54,10 +54,10 @@
           <div class="polaroid-frame stack-back-1">
             <div class="polaroid-img-wrap">
               {{ if $p2 }}
-                {{ $t2 := $p2.Fill "500x500 Center" }}
+                {{ $t2 := $p2.Fill "500x500 Center autoOrient" }}
                 <img src="{{ $t2.RelPermalink }}" alt="" loading="lazy">
               {{ else if $p1 }}
-                {{ $t1 := $p1.Fill "500x500 Center" }}
+                {{ $t1 := $p1.Fill "500x500 Center autoOrient" }}
                 <img src="{{ $t1.RelPermalink }}" alt="" loading="lazy">
               {{ end }}
             </div>
@@ -67,7 +67,7 @@
           <div class="polaroid-frame stack-front">
             <div class="polaroid-img-wrap">
               {{ if $p1 }}
-                {{ $t1 := $p1.Fill "500x500 Center" }}
+                {{ $t1 := $p1.Fill "500x500 Center autoOrient" }}
                 <img src="{{ $t1.RelPermalink }}" alt="{{ .Title }}" loading="lazy">
               {{ end }}
             </div>
