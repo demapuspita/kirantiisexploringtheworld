@@ -1,105 +1,329 @@
 {{ define "main" }}
-<div class="row g-4 justify-content-center">
-  {{ range .Sections }}
-    {{ $allYearPhotos := slice }}
-    {{ range .Pages }}
-      {{ $album := . }}
-      {{ range .Params.resources }}
-        {{ $res := $album.Resources.GetMatch .src }}
-        {{ if and $res (eq $res.ResourceType "image") }}
-          {{ $allYearPhotos = $allYearPhotos | append ($res.Fill "500x500 Center autoOrient") }}
-        {{ end }}
-      {{ end }}
-      {{ if eq (len .Params.resources) 0 }}
-        {{ range (.Resources.ByType "image") }}
-          {{ $allYearPhotos = $allYearPhotos | append (.Fill "500x500 Center autoOrient") }}
-        {{ end }}
-      {{ end }}
-    {{ end }}
+{{ $allAlbums := where .Site.RegularPages "Type" "in" (slice "2026" "2025" "2024" "2023" "2022") }}
+{{ if eq (len $allAlbums) 0 }}
+  {{ $allAlbums = .Site.RegularPages }}
+{{ end }}
 
-    {{ $photoUrls := slice }}
-    {{ range $allYearPhotos }}
-      {{ $photoUrls = $photoUrls | append .RelPermalink }}
-    {{ end }}
-
-    {{ $p1 := index $allYearPhotos 0 }}
-    {{ $p2 := index $allYearPhotos 1 }}
-    {{ $p3 := index $allYearPhotos 2 }}
-    {{ $albumCount := len .Pages }}
-
-    <div class="col-6 col-sm-6 col-md-4 col-lg-3">
-      <a href="{{ .RelPermalink }}" class="event-stack-link text-decoration-none text-dark d-block">
-        
-        <!-- 3-Card Layered Polaroid Stack (Clip Cycling) -->
-        <div class="polaroid-stack-wrap mx-auto year-clip-stack" data-photos='{{ $photoUrls | jsonify }}'>
-          <!-- Back Card 3 -->
-          <div class="polaroid-frame stack-back-2">
-            <div class="polaroid-img-wrap">
-              {{ if $p3 }}
-                <img src="{{ $p3.RelPermalink }}" alt="" loading="lazy">
-              {{ else if $p1 }}
-                <img src="{{ $p1.RelPermalink }}" alt="" loading="lazy">
-              {{ end }}
-            </div>
-          </div>
-
-          <!-- Middle Card 2 -->
-          <div class="polaroid-frame stack-back-1">
-            <div class="polaroid-img-wrap">
-              {{ if $p2 }}
-                <img src="{{ $p2.RelPermalink }}" alt="" loading="lazy">
-              {{ else if $p1 }}
-                <img src="{{ $p1.RelPermalink }}" alt="" loading="lazy">
-              {{ end }}
-            </div>
-          </div>
-
-          <!-- Front Main Card 1 -->
-          <div class="polaroid-frame stack-front">
-            <div class="polaroid-img-wrap">
-              {{ if $p1 }}
-                <img src="{{ $p1.RelPermalink }}" alt="{{ .Title }}" loading="lazy">
-              {{ end }}
-            </div>
-          </div>
-        </div>
-
-        <!-- 3-Line Stack Indicator + Clean Text Below -->
-        <div class="stack-meta mt-3">
-          <div class="stack-bars mx-auto mb-2">
-            <span></span>
-            <span></span>
-            <span></span>
-          </div>
-          <div class="stack-title fw-semibold">{{ .Title }}</div>
-          <div class="stack-sub text-muted small">
-            {{ $albumCount }} {{ if eq $albumCount 1 }}album{{ else }}albums{{ end }} · {{ len $allYearPhotos }} photos
-          </div>
-        </div>
-
+<!-- ==================== 1. HERO COLLAGE SECTION ==================== -->
+<section class="container py-4 py-md-5">
+  <div class="row align-items-center g-5">
+    <!-- Left Headline & CTA -->
+    <div class="col-12 col-lg-6 text-center text-lg-start">
+      <h1 class="hero-script-title font-script fw-bold mb-3">
+        <span>{{ .Params.hero_heading_line1 | default "Every journey happens once." }}</span><br>
+        <span class="ms-lg-4 mt-1">{{ .Params.hero_heading_line2 | default "Every memory deserves a place." }}</span>
+      </h1>
+      <p class="font-typewriter text-muted mb-4 mx-auto mx-lg-0" style="max-width: 420px; font-size: 0.92rem;">
+        {{ .Params.hero_subtext | default "A personal archive of places, stories, and moments from around the world." }}
+      </p>
+      <a href="{{ .Params.hero_button_link | default "/2026/" }}" class="btn btn-terracotta">
+        {{ .Params.hero_button_text | default "Explore My Journal →" }}
       </a>
     </div>
-  {{ end }}
-</div>
 
+    <!-- Right Pinned Polaroid + Vintage Stamp & Postmark -->
+    <div class="col-12 col-lg-6">
+      <div class="hero-collage-wrap">
+        <!-- Vintage Circular Postmark SVG -->
+        <svg class="ephemera-postmark d-none d-sm-block" viewBox="0 0 140 90" fill="none" stroke="#4a3c2f" stroke-width="1.3">
+          <circle cx="42" cy="45" r="32"/>
+          <circle cx="42" cy="45" r="24"/>
+          <text x="42" y="42" text-anchor="middle" font-size="8" font-family="monospace" fill="#4a3c2f">JAKARTA</text>
+          <text x="42" y="53" text-anchor="middle" font-size="7" font-family="monospace" fill="#4a3c2f">ID • 2026</text>
+          <path d="M72 32 Q95 25 135 32 M74 44 Q97 37 137 44 M72 56 Q95 49 135 56"/>
+        </svg>
+
+        <!-- Vintage Indonesia Postage Stamp SVG -->
+        <div class="ephemera-stamp d-none d-sm-block bg-light p-1 border border-2 border-white shadow-sm">
+          <div style="border: 1.5px dashed #8c6d53; padding: 4px; background: #e8decb; text-align: center;">
+            <div style="font-size: 7px; letter-spacing: 1px; font-weight: bold; color: #5c4632;">INDONESIA</div>
+            <svg width="56" height="44" viewBox="0 0 60 46" fill="none" stroke="#6b523b" stroke-width="1.2">
+              <path d="M5 40 L22 14 L34 26 L44 16 L55 40 Z" fill="rgba(169,120,84,0.3)"/>
+              <circle cx="45" cy="10" r="4" fill="#c27849" stroke="none"/>
+            </svg>
+            <div style="font-size: 7px; font-family: monospace; color: #5c4632;">5000 · POST</div>
+          </div>
+        </div>
+
+        <!-- Main Hero Polaroid -->
+        <div class="hero-polaroid">
+          {{ $heroImg := resources.Get .Params.hero_photo }}
+          {{ if not $heroImg }}
+            {{/* Try finding photo inside content/ bundle */}}
+            {{ range $allAlbums }}
+              {{ range (.Resources.ByType "image") }}
+                {{ if not $heroImg }}
+                  {{ $heroImg = . }}
+                {{ end }}
+              {{ end }}
+            {{ end }}
+          {{ end }}
+
+          {{ if $heroImg }}
+            {{ $orientedHero := ($heroImg.Filter images.AutoOrient).Fill "900x680 Center" }}
+            <img src="{{ $orientedHero.RelPermalink }}" alt="Featured Journey">
+          {{ end }}
+          <div class="font-script text-center mt-2" style="font-size: 1.5rem; color: var(--ink-dark);">
+            {{ .Params.hero_caption | default "Still here, still dreaming ♡" }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 2. FEATURED MEMORY STRIP ==================== -->
+{{ $featuredAlbum := index (where $allAlbums "Params.featured" true) 0 }}
+{{ if not $featuredAlbum }}
+  {{ $featuredAlbum = index $allAlbums 0 }}
+{{ end }}
+
+{{ if $featuredAlbum }}
+<section class="container my-4">
+  <div class="torn-paper-strip">
+    <div class="row align-items-center g-4">
+      <!-- Left Taped Photo -->
+      <div class="col-12 col-md-5 position-relative">
+        <div class="washi-tape"></div>
+        {{ $featPhotos := $featuredAlbum.Resources.ByType "image" }}
+        {{ $featCover := index $featPhotos 0 }}
+        {{ if $featCover }}
+          {{ $orientedFeat := ($featCover.Filter images.AutoOrient).Fill "760x520 Center" }}
+          <a href="{{ $featuredAlbum.RelPermalink }}">
+            <img src="{{ $orientedFeat.RelPermalink }}" alt="{{ $featuredAlbum.Title }}" class="img-fluid shadow-sm" style="border: 5px solid #fff;">
+          </a>
+        {{ end }}
+      </div>
+
+      <!-- Right Editorial Story Excerpt -->
+      <div class="col-12 col-md-7 ps-md-4">
+        <span class="badge-featured mb-2">Featured Memory</span>
+        <h2 class="font-editorial fw-bold mt-1 mb-2" style="font-size: clamp(1.6rem, 3vw, 2.2rem);">
+          {{ $featuredAlbum.Title }}
+        </h2>
+        <div class="d-flex flex-wrap gap-3 text-muted small mb-3 font-typewriter">
+          {{ with $featuredAlbum.Date }}<span>📅 {{ .Format "January 2006" }}</span>{{ end }}
+          {{ with $featuredAlbum.Params.location }}<span>📍 {{ . }}</span>{{ end }}
+        </div>
+        <p class="mb-3" style="color: var(--ink-muted); max-width: 520px; line-height: 1.65;">
+          {{ $featuredAlbum.Summary | truncate 175 }}
+        </p>
+        <a href="{{ $featuredAlbum.RelPermalink }}" class="fw-semibold text-decoration-none" style="color: var(--terracotta-dark); border-bottom: 1.5px solid var(--terracotta);">
+          Read the full story →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}
+
+<!-- ==================== 3. EXPLORE BY CATEGORY ==================== -->
+<section class="container my-5">
+  <div class="d-flex align-items-baseline justify-content-between mb-3">
+    <h2 class="font-script fw-bold mb-0" style="font-size: 2.2rem;">Explore by Category</h2>
+    <a href="/categories/" class="small text-decoration-none" style="color: var(--ink-muted); border-bottom: 1px solid var(--ink-muted);">
+      View all categories →
+    </a>
+  </div>
+
+  {{ $catList := slice
+    (dict "name" "Adventure" "slug" "adventure" "accent" "pin")
+    (dict "name" "Travel" "slug" "travel" "accent" "tape")
+    (dict "name" "Events" "slug" "events" "accent" "pin")
+    (dict "name" "Everyday Life" "slug" "everyday-life" "accent" "tape")
+    (dict "name" "People & Encounters" "slug" "people-and-encounters" "accent" "tape")
+    (dict "name" "Personal Notes" "slug" "personal-notes" "accent" "tape")
+  }}
+
+  <div class="row g-3 g-md-4 mt-1">
+    {{ range $idx, $cat := $catList }}
+      {{ $catPages := index $.Site.Taxonomies.categories $cat.slug }}
+      {{ $catImg := "" }}
+      {{ if $catPages }}
+        {{ $firstCatPage := index $catPages.Pages 0 }}
+        {{ $imgs := $firstCatPage.Resources.ByType "image" }}
+        {{ if gt (len $imgs) 0 }}
+          {{ $catImg = ((index $imgs 0).Filter images.AutoOrient).Fill "400x400 Center" }}
+        {{ end }}
+      {{ end }}
+      {{/* Fallback to album photos if category has no posts yet */}}
+      {{ if and (not $catImg) (gt (len $allAlbums) 0) }}
+        {{ $fallbackAlbum := index $allAlbums (mod $idx (len $allAlbums)) }}
+        {{ $fImgs := $fallbackAlbum.Resources.ByType "image" }}
+        {{ if gt (len $fImgs) 0 }}
+          {{ $catImg = ((index $fImgs (mod $idx (len $fImgs))).Filter images.AutoOrient).Fill "400x400 Center" }}
+        {{ end }}
+      {{ end }}
+
+      <div class="col-6 col-sm-4 col-lg-2 category-col">
+        <a href="/categories/{{ $cat.slug }}/" class="text-decoration-none d-block">
+          <div class="category-polaroid">
+            {{ if eq $cat.accent "pin" }}
+              <div class="brass-pin"></div>
+            {{ else }}
+              <div class="washi-tape" style="width: 48px; height: 16px; top: -8px;"></div>
+            {{ end }}
+            {{ if $catImg }}
+              <img src="{{ $catImg.RelPermalink }}" alt="{{ $cat.name }}" loading="lazy">
+            {{ else }}
+              <div style="aspect-ratio: 1/1; background: #e6dac6;"></div>
+            {{ end }}
+            <div class="category-label">{{ $cat.name }}</div>
+          </div>
+        </a>
+      </div>
+    {{ end }}
+  </div>
+</section>
+
+<!-- ==================== 4. JOURNEY THROUGH TIME & PLACES MAP ==================== -->
+<section class="container my-5">
+  <div class="row g-5 align-items-start">
+    <!-- Left: Journey Through Time (Flipbook Year Polaroids) -->
+    <div class="col-12 col-lg-6">
+      <h2 class="font-script fw-bold mb-2" style="font-size: 2.2rem;">Journey Through Time</h2>
+      <div class="timeline-track">
+        <div class="row g-2 g-sm-3">
+          {{ range .Sections }}
+            {{ $yearPhotos := slice }}
+            {{ range .Pages }}
+              {{ range (.Resources.ByType "image") }}
+                {{ $yearPhotos = $yearPhotos | append ((.Filter images.AutoOrient).Fill "360x450 Center") }}
+              {{ end }}
+            {{ end }}
+            {{ $yearUrls := slice }}
+            {{ range $yearPhotos }}
+              {{ $yearUrls = $yearUrls | append .RelPermalink }}
+            {{ end }}
+            {{ $cover := index $yearPhotos 0 }}
+
+            <div class="col-4 col-sm-3">
+              <div class="timeline-dot"></div>
+              <div class="text-center small fw-semibold mb-1" style="color: var(--ink-muted);">{{ .Title }}</div>
+              <a href="{{ .RelPermalink }}" class="text-decoration-none d-block">
+                <div class="mini-year-polaroid year-clip-mini" data-photos='{{ $yearUrls | jsonify }}'>
+                  {{ if $cover }}
+                    <img src="{{ $cover.RelPermalink }}" alt="{{ .Title }}" loading="lazy">
+                  {{ else }}
+                    <div style="aspect-ratio: 4/5; background: #e6dac6;"></div>
+                  {{ end }}
+                </div>
+              </a>
+            </div>
+          {{ end }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Places I've Been (Vintage World Map + Pins) -->
+    <div class="col-12 col-lg-6">
+      <h2 class="font-script fw-bold mb-2" style="font-size: 2.2rem;">Places I've Been</h2>
+      <div class="vintage-map-wrap p-2">
+        <!-- Stylized Vintage World Map SVG -->
+        <svg viewBox="0 0 800 400" class="w-100 h-auto" style="opacity: 0.72;">
+          <g fill="#b5bfa9" stroke="#9aa68e" stroke-width="1.2">
+            <!-- North America -->
+            <path d="M90,70 L190,60 L230,110 L185,175 L145,195 L115,155 L75,115 Z"/>
+            <!-- South America -->
+            <path d="M210,215 L265,230 L285,295 L245,365 L220,350 L205,275 Z"/>
+            <!-- Europe -->
+            <path d="M365,75 L445,65 L465,125 L410,145 L370,130 Z"/>
+            <!-- Africa -->
+            <path d="M365,155 L445,155 L480,225 L445,315 L405,310 L380,235 L355,195 Z"/>
+            <!-- Asia -->
+            <path d="M465,65 L655,70 L695,145 L635,205 L545,200 L485,150 Z"/>
+            <!-- Southeast Asia / Indonesia Archipelago -->
+            <path d="M585,225 L615,235 L605,248 L578,240 Z"/>
+            <path d="M615,248 L655,252 L650,262 L612,258 Z"/>
+            <path d="M630,225 L660,222 L662,238 L632,240 Z"/>
+            <!-- Australia -->
+            <path d="M635,280 L715,275 L730,335 L660,345 L630,315 Z"/>
+          </g>
+        </svg>
+
+        <!-- Dynamic Pins from content/_index.md -->
+        {{ range .Params.pins }}
+          <div class="map-pin-marker" style="top: {{ .top }}; left: {{ .left }};" title="{{ .label }}">
+            📍
+          </div>
+        {{ end }}
+
+        <div class="text-end mt-1">
+          <div class="font-script" style="font-size: 1.45rem; color: var(--ink-dark);">
+            {{ .Params.map_caption | default "Somewhere in the world ♡" }}
+          </div>
+          <a href="/2026/" class="btn btn-sm mt-1" style="background: #dfd2bc; color: var(--ink-dark); font-size: 0.78rem; border: 1px solid rgba(0,0,0,0.1);">
+            See the map →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 5. QUOTE SCRAP & LATEST JOURNAL ==================== -->
+<section class="container my-5">
+  <div class="row g-4 align-items-center">
+    <!-- Left Kraft Paper Quote Scrap -->
+    <div class="col-12 col-lg-6">
+      <div class="quote-kraft-scrap text-center mx-auto" style="max-width: 480px;">
+        <p class="font-script mb-2" style="font-size: 1.95rem; line-height: 1.25; color: var(--ink-dark);">
+          {{ .Params.quote_text | default "“Even if I die, I want the memories to remain.”" }}
+        </p>
+        <div class="font-editorial fst-italic small" style="color: var(--ink-muted);">
+          {{ .Params.quote_author | default "— Kiranti" }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Right "From the Journal" Latest Entry -->
+    <div class="col-12 col-lg-6">
+      <div class="d-flex align-items-baseline justify-content-between mb-3">
+        <h2 class="font-script fw-bold mb-0" style="font-size: 2.1rem;">From the Journal</h2>
+        <a href="/2026/" class="small text-decoration-none" style="color: var(--ink-muted); border-bottom: 1px solid var(--ink-muted);">
+          View more →
+        </a>
+      </div>
+
+      {{ $latest := index $allAlbums 0 }}
+      {{ if $latest }}
+        <div class="d-flex align-items-center gap-3 p-3 rounded" style="background: rgba(255,255,255,0.45); border: 1px solid rgba(107,91,75,0.15);">
+          {{ $lImgs := $latest.Resources.ByType "image" }}
+          {{ if gt (len $lImgs) 0 }}
+            {{ $lThumb := ((index $lImgs 0).Filter images.AutoOrient).Fill "260x260 Center" }}
+            <a href="{{ $latest.RelPermalink }}" class="flex-shrink-0 bg-white p-1 shadow-sm" style="transform: rotate(-2deg);">
+              <img src="{{ $lThumb.RelPermalink }}" alt="{{ $latest.Title }}" style="width: 110px; height: 110px; object-fit: cover;">
+            </a>
+          {{ end }}
+          <div>
+            <h3 class="font-editorial fw-bold h5 mb-1">
+              <a href="{{ $latest.RelPermalink }}" class="text-decoration-none" style="color: var(--ink-dark);">{{ $latest.Title }}</a>
+            </h3>
+            {{ with $latest.Date }}
+              <div class="small text-muted font-typewriter mb-2">✎ {{ .Format "January 2006" }}</div>
+            {{ end }}
+            <p class="small mb-0" style="color: var(--ink-muted);">
+              {{ $latest.Summary | truncate 115 }}
+            </p>
+          </div>
+        </div>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+<!-- Flipbook Stop-Motion Script for Journey Through Time Year Cards -->
 <script>
   document.addEventListener("DOMContentLoaded", () => {
-    document.querySelectorAll(".year-clip-stack").forEach(stack => {
-      const photos = JSON.parse(stack.dataset.photos || "[]");
+    document.querySelectorAll(".year-clip-mini").forEach(card => {
+      const photos = JSON.parse(card.dataset.photos || "[]");
       if (photos.length <= 1) return;
-
-      const frontImg = stack.querySelector(".stack-front img");
-      const back1Img = stack.querySelector(".stack-back-1 img");
-      const back2Img = stack.querySelector(".stack-back-2 img");
+      const img = card.querySelector("img");
       let idx = 0;
-
-      // Cycle photos every 1.4 seconds like a stop-motion memory clip
       setInterval(() => {
         idx = (idx + 1) % photos.length;
-        if (frontImg) frontImg.src = photos[idx];
-        if (back1Img) back1Img.src = photos[(idx + 1) % photos.length];
-        if (back2Img) back2Img.src = photos[(idx + 2) % photos.length];
-      }, 1400);
+        if (img) img.src = photos[idx];
+      }, 1500);
     });
   });
 </script>
