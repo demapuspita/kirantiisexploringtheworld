@@ -58,9 +58,10 @@
             {{ end }}
           {{ end }}
 
-          {{ if $heroImg }}
-            {{ $orientedHero := ($heroImg.Filter images.AutoOrient).Fill "900x680 Center" }}
-            <img src="{{ $orientedHero.RelPermalink }}" alt="Featured Journey">
+              {{ if $heroImg }}
+              {{ $orientedHero := ($heroImg.Filter images.AutoOrient).Fill "680x900 Center" }}
+              <img src="{{ $orientedHero.RelPermalink }}" alt="Featured Journey">
+            {{ end }}
           {{ end }}
           <div class="font-script text-center mt-2" style="font-size: 1.5rem; color: var(--ink-dark);">
             {{ .Params.hero_caption | default "Still here, still dreaming ♡" }}
