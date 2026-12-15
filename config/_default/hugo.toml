@@ -3,12 +3,16 @@ copyright = "© Kiranti"
 defaultContentLanguage = "en"
 languageCode = "en-us"
 timeZone = "Asia/Jakarta"
-title = "Kiranti Is Exploring The World!"
+title = "Kiranti's Journal."
 
 [params]
-  description = "Even if I die, I want the memories remain."
+  subtitle = "Kiranti is Exploring The World"
+  description = "Collecting moments, preserving stories, and keeping pieces of life along the way."
   [params.author]
     name = "Kiranti"
+
+[taxonomies]
+  category = "categories"
 
 [outputs]
   home = ["HTML", "RSS"]
