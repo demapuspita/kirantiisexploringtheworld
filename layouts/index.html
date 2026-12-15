@@ -47,29 +47,32 @@
 
         <!-- Main Hero Polaroid -->
         <div class="hero-polaroid">
-          {{ $heroImg := resources.Get .Params.hero_photo }}
+          {{ $heroImg := "" }}
+          {{ if .Params.hero_photo }}
+            {{ $cleanPath := strings.TrimPrefix "content/" .Params.hero_photo }}
+            {{ $dir := path.Dir $cleanPath }}
+            {{ $file := path.Base $cleanPath }}
+            {{ with site.GetPage $dir }}
+              {{ $heroImg = .Resources.GetMatch $file }}
+            {{ end }}
+          {{ end }}
+
           {{ if not $heroImg }}
             {{ range $allAlbums }}
               {{ range (.Resources.ByType "image") }}
-                {{ if not $heroImg }}
-                  {{ $heroImg = . }}
-                {{ end }}
+                {{ if not $heroImg }}{{ $heroImg = . }}{{ end }}
               {{ end }}
             {{ end }}
           {{ end }}
 
-              {{ if $heroImg }}
-              {{ $orientedHero := ($heroImg.Filter images.AutoOrient).Fill "680x900 Center" }}
-              <img src="{{ $orientedHero.RelPermalink }}" alt="Featured Journey">
-            {{ end }}
+          {{ if $heroImg }}
+            {{ $orientedHero := ($heroImg.Filter images.AutoOrient).Fit "700x900" }}
+            <img src="{{ $orientedHero.RelPermalink }}" alt="Featured Journey">
           {{ end }}
           <div class="font-script text-center mt-2" style="font-size: 1.5rem; color: var(--ink-dark);">
             {{ .Params.hero_caption | default "Still here, still dreaming ♡" }}
           </div>
         </div>
-      </div>
-    </div>
-  </div>
 </section>
 
 <!-- ==================== 2. FEATURED MEMORY STRIP ==================== -->
