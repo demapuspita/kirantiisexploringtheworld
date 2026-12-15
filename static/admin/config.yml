@@ -7,31 +7,6 @@ media_folder: "static/images/uploads"
 public_folder: "/images/uploads"
 
 collections:
-  - name: "settings"
-    label: "Homepage Scrapbook"
-    files:
-      - label: "Landing Page Content"
-        name: "home"
-        file: "content/_index.md"
-        fields:
-          - { label: "Hero Line 1", name: "hero_heading_line1", widget: "string" }
-          - { label: "Hero Line 2", name: "hero_heading_line2", widget: "string" }
-          - { label: "Hero Subtext", name: "hero_subtext", widget: "text" }
-          - { label: "Hero Button Text", name: "hero_button_text", widget: "string" }
-          - { label: "Hero Button Link", name: "hero_button_link", widget: "string" }
-          - { label: "Hero Polaroid Photo Path (inside content/)", name: "hero_photo", widget: "string" }
-          - { label: "Hero Polaroid Caption", name: "hero_caption", widget: "string" }
-          - { label: "Quote Text", name: "quote_text", widget: "string" }
-          - { label: "Quote Author", name: "quote_author", widget: "string" }
-          - { label: "Map Handwritten Note", name: "map_caption", widget: "string" }
-          - label: "Map Pins"
-            name: "pins"
-            widget: "list"
-            fields:
-              - { label: "Place Name", name: "label", widget: "string" }
-              - { label: "Top % (0% to 100%)", name: "top", widget: "string" }
-              - { label: "Left % (0% to 100%)", name: "left", widget: "string" }
-
   - name: "memories_2026"
     label: "2026 Memories"
     folder: "content/2026"
