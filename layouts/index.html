@@ -21,80 +21,17 @@
       </a>
     </div>
 
-    <!-- Right: Places I've Been (Auto-Pins from Album Locations) -->
+    <!-- Right Pinned Polaroid + Vintage Stamp & Postmark -->
     <div class="col-12 col-lg-6">
-      <h2 class="font-script fw-bold mb-2" style="font-size: 2.2rem;">Places I've Been</h2>
-      <div class="vintage-map-wrap p-2">
-        <!-- Stylized Vintage World Map SVG -->
-        <svg viewBox="0 0 800 400" class="w-100 h-auto" style="opacity: 0.72;">
-          <g fill="#b5bfa9" stroke="#9aa68e" stroke-width="1.2">
-            <!-- North America -->
-            <path d="M90,70 L190,60 L230,110 L185,175 L145,195 L115,155 L75,115 Z"/>
-            <!-- South America -->
-            <path d="M210,215 L265,230 L285,295 L245,365 L220,350 L205,275 Z"/>
-            <!-- Europe -->
-            <path d="M365,75 L445,65 L465,125 L410,145 L370,130 Z"/>
-            <!-- Africa -->
-            <path d="M365,155 L445,155 L480,225 L445,315 L405,310 L380,235 L355,195 Z"/>
-            <!-- Asia -->
-            <path d="M465,65 L655,70 L695,145 L635,205 L545,200 L485,150 Z"/>
-            <!-- Southeast Asia / Indonesia Archipelago -->
-            <path d="M585,225 L615,235 L605,248 L578,240 Z"/>
-            <path d="M615,248 L655,252 L650,262 L612,258 Z"/>
-            <path d="M630,225 L660,222 L662,238 L632,240 Z"/>
-            <!-- Australia -->
-            <path d="M635,280 L715,275 L730,335 L660,345 L630,315 Z"/>
-          </g>
+      <div class="hero-collage-wrap">
+        <!-- Vintage Circular Postmark SVG -->
+        <svg class="ephemera-postmark d-none d-sm-block" viewBox="0 0 140 90" fill="none" stroke="#4a3c2f" stroke-width="1.3">
+          <circle cx="42" cy="45" r="32"/>
+          <circle cx="42" cy="45" r="24"/>
+          <text x="42" y="42" text-anchor="middle" font-size="8" font-family="monospace" fill="#4a3c2f">JAKARTA</text>
+          <text x="42" y="53" text-anchor="middle" font-size="7" font-family="monospace" fill="#4a3c2f">ID • 2026</text>
+          <path d="M72 32 Q95 25 135 32 M74 44 Q97 37 137 44 M72 56 Q95 49 135 56"/>
         </svg>
-
-        <!-- Auto-Generated Clickable Pins from Uploaded Album Locations -->
-        {{ range $allAlbums }}
-          {{ with .Params.location }}
-            {{ $loc := lower . }}
-            {{ $top := "64%" }}
-            {{ $left := "77%" }}
-
-            {{/* Match Indonesian & World regions automatically */}}
-            {{ if or (in $loc "jakarta") (in $loc "bogor") (in $loc "bandung") (in $loc "karawang") (in $loc "west java") }}
-              {{ $top = "65%" }}{{ $left = "76.5%" }}
-            {{ else if or (in $loc "prau") (in $loc "wonosobo") (in $loc "dieng") (in $loc "merbabu") (in $loc "jogja") (in $loc "yogyakarta") (in $loc "central java") }}
-              {{ $top = "65.5%" }}{{ $left = "78%" }}
-            {{ else if or (in $loc "bali") (in $loc "lombok") (in $loc "east java") (in $loc "malang") (in $loc "bromo") }}
-              {{ $top = "66.5%" }}{{ $left = "80%" }}
-            {{ else if in $loc "sumatra" }}
-              {{ $top = "60%" }}{{ $left = "74%" }}
-            {{ else if in $loc "kalimantan" }}
-              {{ $top = "59%" }}{{ $left = "79%" }}
-            {{ else if in $loc "sulawesi" }}
-              {{ $top = "60%" }}{{ $left = "82%" }}
-            {{ else if in $loc "singapore" }}
-              {{ $top = "58.5%" }}{{ $left = "76%" }}
-            {{ else if in $loc "malaysia" }}
-              {{ $top = "56.5%" }}{{ $left = "75.5%" }}
-            {{ else if in $loc "japan" }}
-              {{ $top = "36%" }}{{ $left = "86%" }}
-            {{ else if in $loc "korea" }}
-              {{ $top = "36%" }}{{ $left = "83.5%" }}
-            {{ else if in $loc "europe" }}
-              {{ $top = "28%" }}{{ $left = "51%" }}
-            {{ end }}
-
-            <a href="{{ $.RelPermalink }}" class="map-pin-marker text-decoration-none" style="top: {{ $top }}; left: {{ $left }};" title="{{ . }} — {{ $.Title }}">
-              📍
-            </a>
-          {{ end }}
-        {{ end }}
-
-        <div class="text-end mt-1">
-          <div class="font-script" style="font-size: 1.45rem; color: var(--ink-dark);">
-            {{ .Params.map_caption | default "Somewhere in the world ♡" }}
-          </div>
-          <a href="/2026/" class="btn btn-sm mt-1" style="background: #dfd2bc; color: var(--ink-dark); font-size: 0.78rem; border: 1px solid rgba(0,0,0,0.1);">
-            See the map →
-          </a>
-        </div>
-      </div>
-    </div>
 
         <!-- Vintage Indonesia Postage Stamp SVG -->
         <div class="ephemera-stamp d-none d-sm-block bg-light p-1 border border-2 border-white shadow-sm">
@@ -112,7 +49,6 @@
         <div class="hero-polaroid">
           {{ $heroImg := resources.Get .Params.hero_photo }}
           {{ if not $heroImg }}
-            {{/* Try finding photo inside content/ bundle */}}
             {{ range $allAlbums }}
               {{ range (.Resources.ByType "image") }}
                 {{ if not $heroImg }}
@@ -209,7 +145,6 @@
           {{ $catImg = ((index $imgs 0).Filter images.AutoOrient).Fill "400x400 Center" }}
         {{ end }}
       {{ end }}
-      {{/* Fallback to album photos if category has no posts yet */}}
       {{ if and (not $catImg) (gt (len $allAlbums) 0) }}
         {{ $fallbackAlbum := index $allAlbums (mod $idx (len $allAlbums)) }}
         {{ $fImgs := $fallbackAlbum.Resources.ByType "image" }}
@@ -278,7 +213,7 @@
       </div>
     </div>
 
-    <!-- Right: Places I've Been (Vintage World Map + Pins) -->
+    <!-- Right: Places I've Been (Auto-Pins from Album Locations) -->
     <div class="col-12 col-lg-6">
       <h2 class="font-script fw-bold mb-2" style="font-size: 2.2rem;">Places I've Been</h2>
       <div class="vintage-map-wrap p-2">
@@ -304,11 +239,42 @@
           </g>
         </svg>
 
-        <!-- Dynamic Pins from content/_index.md -->
-        {{ range .Params.pins }}
-          <div class="map-pin-marker" style="top: {{ .top }}; left: {{ .left }};" title="{{ .label }}">
-            📍
-          </div>
+        <!-- Auto-Generated Clickable Pins from Uploaded Album Locations -->
+        {{ range $allAlbums }}
+          {{ $page := . }}
+          {{ with .Params.location }}
+            {{ $loc := lower . }}
+            {{ $top := "64%" }}
+            {{ $left := "77%" }}
+
+            {{ if or (in $loc "jakarta") (in $loc "bogor") (in $loc "bandung") (in $loc "karawang") (in $loc "west java") }}
+              {{ $top = "65%" }}{{ $left = "76.5%" }}
+            {{ else if or (in $loc "prau") (in $loc "wonosobo") (in $loc "dieng") (in $loc "merbabu") (in $loc "jogja") (in $loc "yogyakarta") (in $loc "central java") }}
+              {{ $top = "65.5%" }}{{ $left = "78%" }}
+            {{ else if or (in $loc "bali") (in $loc "lombok") (in $loc "east java") (in $loc "malang") (in $loc "bromo") }}
+              {{ $top = "66.5%" }}{{ $left = "80%" }}
+            {{ else if in $loc "sumatra" }}
+              {{ $top = "60%" }}{{ $left = "74%" }}
+            {{ else if in $loc "kalimantan" }}
+              {{ $top = "59%" }}{{ $left = "79%" }}
+            {{ else if in $loc "sulawesi" }}
+              {{ $top = "60%" }}{{ $left = "82%" }}
+            {{ else if in $loc "singapore" }}
+              {{ $top = "58.5%" }}{{ $left = "76%" }}
+            {{ else if in $loc "malaysia" }}
+              {{ $top = "56.5%" }}{{ $left = "75.5%" }}
+            {{ else if in $loc "japan" }}
+              {{ $top = "36%" }}{{ $left = "86%" }}
+            {{ else if in $loc "korea" }}
+              {{ $top = "36%" }}{{ $left = "83.5%" }}
+            {{ else if in $loc "europe" }}
+              {{ $top = "28%" }}{{ $left = "51%" }}
+            {{ end }}
+
+            <a href="{{ $page.RelPermalink }}" class="map-pin-marker text-decoration-none" style="top: {{ $top }}; left: {{ $left }};" title="{{ . }} — {{ $page.Title }}">
+              📍
+            </a>
+          {{ end }}
         {{ end }}
 
         <div class="text-end mt-1">
