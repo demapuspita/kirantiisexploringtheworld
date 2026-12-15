@@ -105,8 +105,8 @@ body.scrapbook-body {
 
 .hero-polaroid img {
   width: 100%;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
+  height: auto;
+  display: block;
 }
 
 .ephemera-stamp {
