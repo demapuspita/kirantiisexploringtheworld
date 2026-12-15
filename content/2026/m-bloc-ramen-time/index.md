@@ -1,6 +1,11 @@
 ---
 title: M Bloc Ramen Time!
 date: 2026-05-15
+location: JIROKU RAMEN BLOK M, Kota Jakarta Selatan
+categories:
+  - People & Encounters
+  - Everyday Life
+featured: true
 resources:
   - src: img-20260515-wa0067.jpg
     title: a face behind starving >_<
