@@ -103,7 +103,9 @@ body.scrapbook-body {
   margin: 0 auto;
 }
 
-.hero-polaroid img {
+.hero-polaroid img,
+.category-polaroid img,
+.mini-year-polaroid img {
   width: 100%;
   height: auto;
   display: block;
@@ -207,12 +209,6 @@ body.scrapbook-body {
   box-shadow: 0 12px 24px rgba(58, 43, 28, 0.22);
 }
 
-.category-polaroid img {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-}
-
 .category-label {
   font-family: 'Lora', serif;
   font-weight: 600;
@@ -247,12 +243,6 @@ body.scrapbook-body {
 
 .mini-year-polaroid:hover {
   transform: translateY(-4px) scale(1.04);
-}
-
-.mini-year-polaroid img {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
 }
 
 /* === Vintage Map Box === */
