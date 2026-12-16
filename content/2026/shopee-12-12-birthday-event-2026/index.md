@@ -15,4 +15,4 @@ resources:
   - src: 20261216_122733_726.mp4
     title: Another memory worth keeping. Happy 12.12! ✨
 ---
-Moments with Payment Team! I just moved to Payment Team on July 2026. The team that I always wanted to join not so long from the first time I joined SPX. I'm so grateful! ＼(^^)／
+> ​Moments with the Payment Team! I officially joined them in July 2026. It’s the exact team I've been wanting to join not long after starting at SPX. So grateful! ＼(^^)/
