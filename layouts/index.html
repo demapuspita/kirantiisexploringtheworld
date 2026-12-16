@@ -66,7 +66,7 @@
           {{ end }}
 
           {{ if $heroImg }}
-            {{ $orientedHero := ($heroImg.Filter images.AutoOrient).Fit "700x900" }}
+            {{ $orientedHero := ($heroImg.Filter images.AutoOrient).Fit "750x1000" }}
             <img src="{{ $orientedHero.RelPermalink }}" alt="Featured Journey">
           {{ end }}
           <div class="font-script text-center mt-2" style="font-size: 1.5rem; color: var(--ink-dark);">
@@ -91,7 +91,7 @@
         {{ $featPhotos := $featuredAlbum.Resources.ByType "image" }}
         {{ $featCover := index $featPhotos 0 }}
         {{ if $featCover }}
-          {{ $orientedFeat := ($featCover.Filter images.AutoOrient).Fit "760x520 Center" }}
+          {{ $orientedFeat := ($featCover.Filter images.AutoOrient).Fill "760x570 Top" }}
           <a href="{{ $featuredAlbum.RelPermalink }}">
             <img src="{{ $orientedFeat.RelPermalink }}" alt="{{ $featuredAlbum.Title }}" class="img-fluid shadow-sm" style="border: 5px solid #fff;">
           </a>
@@ -146,7 +146,7 @@
         {{ $firstCatPage := index $catPages.Pages 0 }}
         {{ $imgs := $firstCatPage.Resources.ByType "image" }}
         {{ if gt (len $imgs) 0 }}
-          {{ $catImg = ((index $imgs 0).Filter images.AutoOrient).Fit "400x400 Center" }}
+          {{ $catImg = ((index $imgs 0).Filter images.AutoOrient).Fill "450x600 Top" }}
         {{ end }}
       {{ end }}
       {{ if and (not $catImg) (gt (len $allAlbums) 0) }}
@@ -190,7 +190,7 @@
             {{ $yearPhotos := slice }}
             {{ range .Pages }}
               {{ range (.Resources.ByType "image") }}
-                {{ $yearPhotos = $yearPhotos | append ((.Filter images.AutoOrient).Fit "360x450 Center") }}
+                {{ $yearPhotos = $yearPhotos | append ((.Filter images.AutoOrient).Fill "360x480 Top") }}
               {{ end }}
             {{ end }}
             {{ $yearUrls := slice }}
@@ -323,9 +323,9 @@
         <div class="d-flex align-items-center gap-3 p-3 rounded" style="background: rgba(255,255,255,0.45); border: 1px solid rgba(107,91,75,0.15);">
           {{ $lImgs := $latest.Resources.ByType "image" }}
           {{ if gt (len $lImgs) 0 }}
-            {{ $lThumb := ((index $lImgs 0).Filter images.AutoOrient).Fit "260x260 Center" }}
+            {{ $lThumb := ((index $lImgs 0).Filter images.AutoOrient).Fill "240x320 Top" }}
             <a href="{{ $latest.RelPermalink }}" class="flex-shrink-0 bg-white p-1 shadow-sm" style="transform: rotate(-2deg);">
-              <img src="{{ $lThumb.RelPermalink }}" alt="{{ $latest.Title }}" style="width: 115px; height: auto; display: block;">
+              <img src="{{ $lThumb.RelPermalink }}" alt="{{ $latest.Title }}" style="width: 96px; aspect-ratio: 3 / 4; object-fit: cover; object-position: center 25%;">
             </a>
           {{ end }}
           <div>
