@@ -107,7 +107,9 @@ body.scrapbook-body {
 .category-polaroid img,
 .mini-year-polaroid img {
   width: 100%;
-  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center 25%;
   display: block;
 }
 
