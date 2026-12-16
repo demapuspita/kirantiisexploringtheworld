@@ -190,7 +190,8 @@
             {{ $yearPhotos := slice }}
             {{ range .Pages }}
               {{ range (.Resources.ByType "image") }}
-                {{ $yearPhotos = $yearPhotos | append ((.Filter images.AutoOrient).Fill "360x480 Top") }}
+                {{ $img := (.Filter images.AutoOrient).Fill "360x480 Top" }}
+                {{ $yearPhotos = $yearPhotos | append $img }}
               {{ end }}
             {{ end }}
             {{ $yearUrls := slice }}
@@ -207,7 +208,7 @@
                   {{ if $cover }}
                     <img src="{{ $cover.RelPermalink }}" alt="{{ .Title }}" loading="lazy">
                   {{ else }}
-                    <div style="aspect-ratio: 4/5; background: #e6dac6;"></div>
+                    <div style="aspect-ratio: 3/4; background: #e6dac6;"></div>
                   {{ end }}
                 </div>
               </a>
