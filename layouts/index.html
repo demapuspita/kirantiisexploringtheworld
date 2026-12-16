@@ -325,7 +325,7 @@
           {{ if gt (len $lImgs) 0 }}
             {{ $lThumb := ((index $lImgs 0).Filter images.AutoOrient).Fit "260x260 Center" }}
             <a href="{{ $latest.RelPermalink }}" class="flex-shrink-0 bg-white p-1 shadow-sm" style="transform: rotate(-2deg);">
-              <img src="{{ $lThumb.RelPermalink }}" alt="{{ $latest.Title }}" style="width: 110px; height: 110px; object-fit: cover;">
+              <img src="{{ $lThumb.RelPermalink }}" alt="{{ $latest.Title }}" style="width: 115px; height: auto; display: block;">
             </a>
           {{ end }}
           <div>
