@@ -6,6 +6,8 @@ categories:
   - Events
 featured: false
 resources:
+  - src: img-20260929-wa0014.jpg
+    title: i wish nothing, but happiness
   - src: 1791947691.jpg
     title: Claim Team September Birthday Season ~
   - src: 1791947714.jpg
@@ -14,8 +16,6 @@ resources:
     src: 1791947829.jpg
   - src: img-20260929-wa0007.jpg
     title: i rather holding a cake than a false hope
-  - src: img-20260929-wa0014.jpg
-    title: i wish nothing, but happiness
   - src: 1790669238.jpg
     title: surprise from my fellow payment team
   - src: 1790669241.jpg
