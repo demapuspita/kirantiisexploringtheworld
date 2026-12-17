@@ -1,6 +1,6 @@
 ---
 title: End of Year SPX Express 2026
-date: 2026-04-25
+date: 2026-12-12
 location: Gama Tower, South Jakarta
 categories:
   - Events
