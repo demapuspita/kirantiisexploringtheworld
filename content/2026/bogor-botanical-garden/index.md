@@ -6,10 +6,10 @@ categories:
   - Travel
 featured: false
 resources:
-  - src: 20260425_165138.jpg
-    title: A little escape from our usual routines.
   - src: 20260425_165101.jpg
     title: Good company makes every place more memorable.
+  - src: 20260425_165138.jpg
+    title: A little escape from our usual routines.
   - src: img-20260425-wa0075.jpg
     title: A day well spent wandering around.
   - src: img-20260425-wa0176.jpg
