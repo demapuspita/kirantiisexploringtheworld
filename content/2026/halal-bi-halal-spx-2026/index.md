@@ -23,4 +23,4 @@ resources:
   - src: 20260423_163146_234.mp4
     title: Let's take another photo next year on the same occasion.
 ---
-It's Lo's Team! Kaka San is my new Leader. She's so lovely. I was directly under her before moved to my current team. She's still my leader after all, I just don't directly under her lead. Happy Id Al-Fitr ^_____^ 
+It’s Lo’s Team! Kaka San is my new leader, and she’s the loveliest. I was directly under her before moving to my current team. Still my leader at heart, I just don’t report directly to her anymore. Happy Eid al-Fitr ^_____^
