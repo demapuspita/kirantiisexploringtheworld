@@ -51,3 +51,29 @@ collections:
         fields:
           - { label: "Photo or Video (.jpg, .png, .mp4)", name: "src", widget: "file" }
           - { label: "Handwritten Caption", name: "title", widget: "string", required: false }
+  - name: "memories_2025"
+    label: "2025 Memories"
+    folder: "content/2025"
+    create: true
+    slug: "{{slug}}"
+    path: "{{slug}}/index"
+    media_folder: ""
+    public_folder: ""
+    fields:
+      - { label: "Album Title", name: "title", widget: "string" }
+      - { label: "Date", name: "date", widget: "datetime", format: "YYYY-MM-DD", time_format: false }
+      - { label: "Location (e.g. Mount Prau, Indonesia)", name: "location", widget: "string", required: false }
+      - label: "Category"
+        name: "categories"
+        widget: "select"
+        multiple: true
+        required: false
+        options: ["Adventure", "Travel", "Events", "Everyday Life", "People & Encounters", "Personal Notes"]
+      - { label: "Pin as Featured Memory on Homepage?", name: "featured", widget: "boolean", default: false, required: false }
+      - { label: "Field Notes / Story", name: "body", widget: "markdown", required: false }
+      - label: "Polaroid Photos & Videos"
+        name: "resources"
+        widget: "list"
+        fields:
+          - { label: "Photo or Video (.jpg, .png, .mp4)", name: "src", widget: "file" }
+          - { label: "Handwritten Caption", name: "title", widget: "string", required: false }
